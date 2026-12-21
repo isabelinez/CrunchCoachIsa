@@ -119,6 +119,63 @@ nav.tabs button.on .ic { filter: none; opacity: 1; }
 .macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
 .macros b { font-size: 1.35rem; }
 .soon b { color: var(--light); }
+
+/* ── shared bits ── */
+.toast { position: fixed; left: 50%; bottom: calc(80px + var(--safe-b)); transform: translateX(-50%) translateY(20px); background: var(--white); color: var(--black); font-weight: 700; font-size: 0.85rem; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .25s; z-index: 200; max-width: 90vw; text-align: center; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pk { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #333; background: var(--dark); color: var(--light); font-size: 0.82rem; font-weight: 600; }
+.pk.on { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.xbtn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; border: 1px solid #333; background: transparent; color: var(--grey); font-size: 0.85rem; margin-left: 6px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.three .f { display: block; margin: 12px 0 6px; }
+.card.li { display: block; width: 100%; text-align: left; color: var(--white); font-size: 0.92rem; }
+.card.li span.muted { display: block; font-size: 0.78rem; margin-top: 4px; }
+.grp { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin: 18px 0 8px; }
+.seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 14px; }
+.seg button { flex: 1; min-height: 40px; border: none; border-radius: 8px; background: none; color: var(--grey); font-weight: 700; font-size: 0.82rem; }
+.seg button.on { background: var(--orange); color: var(--black); }
+.spinner { width: 40px; height: 40px; margin: 24px auto 12px; border-radius: 50%; border: 4px solid #333; border-top-color: var(--orange); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* food */
+.fi { background: var(--dark); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 10px; }
+.fi-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.fi-nums span { display: block; font-size: 0.6rem; font-weight: 700; color: var(--grey); text-transform: uppercase; margin-bottom: 3px; }
+.fi-nums .in { padding: 8px; min-height: 40px; }
+.meal-tot { margin-top: 12px; font-size: 0.8rem; font-weight: 700; color: var(--green); }
+/* programs */
+.phases { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+.phases button { flex-shrink: 0; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #333; background: var(--card); color: var(--light); font-weight: 700; font-size: 0.78rem; }
+.phases button.on { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.day-card.hiit { border-color: rgba(239,68,68,0.4); }
+.pe-row { display: flex; align-items: center; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.pe-row b { display: block; font-size: 0.86rem; }
+.pe-row .muted { font-size: 0.74rem; }
+.mv { width: 34px; height: 34px; border-radius: 6px; border: 1px solid #333; background: var(--dark); color: var(--light); }
+.mv:disabled { opacity: 0.25; }
+.day-btn.done { border-color: rgba(34,197,94,0.45); }
+/* workout */
+.ex-meta { font-size: 0.78rem; color: var(--orange); font-weight: 700; margin-top: 4px; }
+.vid { font-size: 0.72rem; font-weight: 800; color: var(--orange); text-decoration: none; border: 1px solid rgba(255,107,0,0.4); border-radius: 6px; padding: 6px 9px; white-space: nowrap; }
+details { margin-top: 6px; } summary { font-size: 0.75rem; color: var(--grey); cursor: pointer; } details p { margin-top: 4px; font-size: 0.8rem; }
+.prev { font-size: 0.74rem; color: var(--blue); margin-top: 6px; }
+.srow { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.srow .sn { width: 26px; font-size: 0.72rem; font-weight: 800; color: var(--grey); }
+.srow .in { flex: 1; min-height: 42px; padding: 8px 10px; }
+.srow .x { color: var(--grey); }
+.btn.complete { margin-top: 16px; min-height: 56px; font-size: 1rem; background: var(--green); }
+.btn.complete.is-done { background: transparent; color: var(--green); border: 2px solid var(--green); }
+/* timer */
+.t-fab { position: fixed; right: 14px; bottom: calc(72px + var(--safe-b)); z-index: 70; min-height: 46px; padding: 0 16px; border-radius: 999px; border: none; background: var(--orange); color: var(--black); font-weight: 800; font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+.t-panel { position: fixed; right: 10px; left: 10px; bottom: calc(126px + var(--safe-b)); z-index: 75; max-width: 360px; margin-left: auto; background: var(--card); border: 1px solid #333; border-top: 3px solid var(--orange); border-radius: 14px; padding: 12px; max-height: calc(100dvh - 150px); overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.t-h { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+.t-big { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; text-align: center; margin-top: 4px; }
+.t-sub { text-align: center; font-size: 0.74rem; min-height: 1em; }
+.t-pre { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 8px 0; }
+.t-pre button { min-height: 38px; border-radius: 6px; border: 1px solid #333; background: var(--dark); color: var(--white); font-weight: 700; font-size: 0.78rem; }
+.t-div { border-top: 1px solid #2a2a2a; margin: 10px 0; }
+.set-reps { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; font-size: 0.75rem; color: var(--light); }
+.set-reps button { width: 40px; height: 36px; border-radius: 6px; border: 1px solid #333; background: var(--dark); color: var(--white); font-size: 1.1rem; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -251,7 +308,8 @@ function buildTabs() {
 function go(tab) {
   TAB = tab;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); closeSheet();
+  if ($('tFab')) showTimerFab(false);
   (SCREENS[tab] || SCREENS.soon)(tab);
 }
 const SCREENS = {
@@ -259,6 +317,9 @@ const SCREENS = {
   calendar: () => openCalendar(ME.id, ME.full_name, null),
   account: renderAccount,
   home: renderClientHome,
+  food: renderFood,
+  library: renderLibrary,
+  programs: renderPrograms,
   soon: tab => {
     const what = { library: 'Exercise library', programs: 'Program templates', calendar: 'Your calendar', food: 'Food log' }[tab] || 'This';
     $('screen').innerHTML = '<div class="eyebrow">Coming next</div><h1>' + esc(what) + '</h1><div class="card soon"><p class="muted"><b>' + esc(what) + '</b> is being built. It\'ll show up here automatically.</p></div>';
@@ -290,6 +351,7 @@ function paintClients() {
       '<span class="chip ' + (c.active ? 'on' : 'off') + '">' + (c.active ? 'Active' : 'Off') + '</span></div>' +
       '<div class="client-actions">' +
         '<button class="btn small" onclick="openCalendar(\'' + c.id + '\', \'' + esc(c.full_name || c.email).replace(/'/g, '&#39;') + '\', true)">📅 Calendar</button>' +
+        '<button class="btn small" onclick="openClientProgram(\'' + c.id + '\')">🗂️ Program</button>' +
         '<button class="btn ghost small" onclick="openResetPassword(\'' + c.id + '\')">Reset password</button>' +
         '<button class="btn ' + (c.active ? 'danger' : 'ghost') + ' small" onclick="toggleClient(\'' + c.id + '\', ' + !c.active + ', this)">' + (c.active ? 'Turn off' : 'Turn on') + '</button>' +
       '</div></div>').join('');
@@ -464,8 +526,10 @@ async function openDay(ds) {
       (wk.day_completed ? '<span class="chip on">✓ Completed</span>' : '<span class="chip off">Not finished</span>') + '</div>' +
       '<div class="sets" id="sets' + wk.id + '"><span class="muted">Loading sets…</span></div></div>');
   });
-  if (d.cardio.length) html += sec('cardio', d.cardio.map(c => '<div class="day-item"><div class="row"><b class="grow">' + (CARDIO_IC[c.type] || '') + ' ' + esc(c.type[0].toUpperCase() + c.type.slice(1)) + '</b><span>' + c.minutes + ' min</span></div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>').join(''));
-  if (d.mobility.length) html += sec('mobility', d.mobility.map(c => '<div class="day-item"><div class="row"><b class="grow">' + esc(c.name) + '</b><span>' + c.minutes + ' min</span></div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>').join(''));
+  const mine = ME.role === 'client' && CAL.id === ME.id, del = (t, id) => mine ? '<button class="xbtn" onclick="deleteEntry(\'' + t + '\',' + id + ')" aria-label="Delete">✕</button>' : '';
+  if (mine) html += '<div class="row" style="margin-top:10px;"><button class="btn ghost small grow" onclick="openAddCardio(\'' + ds + '\')">🏃 + Cardio</button><button class="btn ghost small grow" onclick="openAddMobility(\'' + ds + '\')">🧘 + Mobility</button><button class="btn ghost small grow" onclick="FOOD_DATE=\'' + ds + '\';go(\'food\')">🍽️ + Food</button></div>';
+  if (d.cardio.length) html += sec('cardio', d.cardio.map(c => '<div class="day-item"><div class="row"><b class="grow">' + (CARDIO_IC[c.type] || '') + ' ' + esc(c.type[0].toUpperCase() + c.type.slice(1)) + '</b><span>' + c.minutes + ' min</span>' + del('cardio_logs', c.id) + '</div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>').join(''));
+  if (d.mobility.length) html += sec('mobility', d.mobility.map(c => '<div class="day-item"><div class="row"><b class="grow">' + esc(c.name) + '</b><span>' + c.minutes + ' min</span>' + del('mobility_logs', c.id) + '</div>' + (c.notes ? '<div class="muted">' + esc(c.notes) + '</div>' : '') + '</div>').join(''));
   if (d.meals.length) {
     const tot = { cal: 0, p: 0, c: 0, f: 0 };
     const meals = d.meals.map(ml => {
@@ -493,13 +557,841 @@ async function openDay(ds) {
   });
 }
 
-/* ════════════════════ CLIENT · HOME ════════════════════ */
-function renderClientHome() {
+/* ════════════════════ SHARED LITTLE HELPERS ════════════════════ */
+const ytSearch = n => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' exercise form');
+const fmtDate = ds => new Date(ds + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const addDays = (ds, n) => { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); };
+function toast(t) {
+  let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200);
+}
+async function must(q) { const r = await q; if (r.error) throw r.error; return r.data; }
+function friendlyErr(e) { return navigator.onLine === false ? 'You\'re offline — try again when connected.' : ((e && e.message) || 'Something went wrong. Try again.'); }
+function refreshCalIfOpen() { if (CAL && TAB === 'calendar') { delete CAL.cache[CAL.y + '-' + CAL.m]; loadMonth(); } }
+
+/* ════════════════════ CARDIO & MOBILITY ════════════════════ */
+const CARDIO_TYPES = ['walk', 'bike', 'run', 'stairs', 'other'];
+function openAddCardio(ds) {
+  ds = ds || todayStr();
+  openSheet('<div class="eyebrow" style="color:var(--blue)">🏃 Cardio</div><h2 style="margin-top:4px;">Add cardio</h2>' +
+    '<form id="cardioForm"><label class="f" for="cDate">Day</label><input class="in" id="cDate" type="date" value="' + ds + '" max="' + todayStr() + '" required/>' +
+    '<label class="f">Type</label><div class="pick" id="cType">' + CARDIO_TYPES.map((t, i) =>
+      '<button type="button" class="pk' + (i === 0 ? ' on' : '') + '" data-v="' + t + '">' + CARDIO_IC[t] + ' ' + t[0].toUpperCase() + t.slice(1) + '</button>').join('') + '</div>' +
+    '<label class="f" for="cMin">Minutes</label><input class="in" id="cMin" type="number" inputmode="numeric" min="1" max="600" required/>' +
+    '<label class="f" for="cNotes">Notes (optional)</label><input class="in" id="cNotes" maxlength="300" placeholder="e.g. incline 8, Zone 2"/>' +
+    '<button class="btn block" style="margin-top:16px;" id="cBtn">Save cardio</button><div class="msg err" id="cMsg"></div></form>');
+  pickGroup('cType');
+  $('cardioForm').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('cBtn'); b.disabled = true;
+    try {
+      await must(sb.from('cardio_logs').insert({ client_id: ME.id, log_date: $('cDate').value, type: $('cType').dataset.v, minutes: +$('cMin').value, notes: $('cNotes').value.trim() }));
+      closeSheet(); toast('Cardio saved ✓'); refreshCalIfOpen(); if (TAB === 'home') renderClientHome();
+    } catch (err) { $('cMsg').textContent = friendlyErr(err); b.disabled = false; }
+  });
+}
+const MOB_SUGGEST = ['Full-body flow', 'Hip mobility', 'Shoulder mobility', 'Stretching', 'Yoga', 'Foam rolling'];
+function openAddMobility(ds) {
+  ds = ds || todayStr();
+  openSheet('<div class="eyebrow" style="color:var(--purple)">🧘 Mobility</div><h2 style="margin-top:4px;">Add mobility</h2>' +
+    '<form id="mobForm"><label class="f" for="mDate">Day</label><input class="in" id="mDate" type="date" value="' + ds + '" max="' + todayStr() + '" required/>' +
+    '<label class="f" for="mName">Routine</label><input class="in" id="mName" maxlength="80" required placeholder="e.g. Hip mobility"/>' +
+    '<div class="pick" style="margin-top:8px;">' + MOB_SUGGEST.map(s => '<button type="button" class="pk" onclick="$(\'mName\').value=\'' + s + '\'">' + s + '</button>').join('') + '</div>' +
+    '<label class="f" for="mMin">Minutes</label><input class="in" id="mMin" type="number" inputmode="numeric" min="1" max="600" required/>' +
+    '<label class="f" for="mNotes">Notes (optional)</label><input class="in" id="mNotes" maxlength="300"/>' +
+    '<button class="btn block" style="margin-top:16px;" id="mBtn">Save mobility</button><div class="msg err" id="mMsg"></div></form>');
+  $('mobForm').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('mBtn'); b.disabled = true;
+    try {
+      await must(sb.from('mobility_logs').insert({ client_id: ME.id, log_date: $('mDate').value, name: $('mName').value.trim(), minutes: +$('mMin').value, notes: $('mNotes').value.trim() }));
+      closeSheet(); toast('Mobility saved ✓'); refreshCalIfOpen(); if (TAB === 'home') renderClientHome();
+    } catch (err) { $('mMsg').textContent = friendlyErr(err); b.disabled = false; }
+  });
+}
+function pickGroup(id) {
+  const g = $(id); g.dataset.v = (g.querySelector('.pk.on') || {}).dataset?.v || '';
+  g.querySelectorAll('.pk').forEach(b => b.onclick = () => { g.querySelectorAll('.pk').forEach(x => x.classList.remove('on')); b.classList.add('on'); g.dataset.v = b.dataset.v; });
+}
+async function deleteEntry(table, id) {
+  if (!confirm('Delete this entry?')) return;
+  try { await must(sb.from(table).delete().eq('id', id)); closeSheet(); toast('Deleted'); refreshCalIfOpen(); if (TAB === 'food') loadFood(); }
+  catch (e) { alert(friendlyErr(e)); }
+}
+
+/* ════════════════════ FOOD LOG (manual + AI photo scan) ════════════════════ */
+let FOOD_DATE = null;
+function renderFood() {
+  FOOD_DATE = FOOD_DATE || todayStr();
+  $('screen').innerHTML = '<div class="eyebrow" style="color:var(--green)">🍽️ Food log</div>' +
+    '<div class="cal-head"><button class="cal-nav" onclick="FOOD_DATE=addDays(FOOD_DATE,-1);renderFood()" aria-label="Previous day">‹</button>' +
+    '<h1 style="margin:0;flex:1;text-align:center;font-size:2rem;">' + (FOOD_DATE === todayStr() ? 'Today' : esc(fmtDate(FOOD_DATE))) + '</h1>' +
+    '<button class="cal-nav" onclick="FOOD_DATE=addDays(FOOD_DATE,1);renderFood()" aria-label="Next day"' + (FOOD_DATE >= todayStr() ? ' disabled style="opacity:.3"' : '') + '>›</button></div>' +
+    '<div class="macros" id="foodTotals"></div>' +
+    '<div class="row" style="margin:12px 0;"><button class="btn grow" onclick="startScan()">📷 Scan a meal</button><button class="btn ghost grow" onclick="openMealEditor()">✏️ Type it in</button></div>' +
+    '<div id="foodList"><div class="empty">Loading…</div></div>';
+  loadFood();
+}
+async function loadFood() {
+  const ds = FOOD_DATE;
+  const { data, error } = await sb.from('meals').select('id, log_date, meal_name, source, notes, meal_items(id, food, portion, calories, protein_g, carbs_g, fat_g)').eq('client_id', ME.id).eq('log_date', ds).order('created_at');
+  if (ds !== FOOD_DATE || !$('foodList')) return;
+  if (error) { $('foodList').innerHTML = '<div class="empty">Couldn\'t load. Check your connection.</div>'; return; }
+  const tot = { cal: 0, p: 0, c: 0, f: 0 };
+  $('foodList').innerHTML = data.length ? data.map(ml => {
+    const t = { cal: 0, p: 0, c: 0, f: 0 };
+    (ml.meal_items || []).forEach(x => { t.cal += +x.calories || 0; t.p += +x.protein_g || 0; t.c += +x.carbs_g || 0; t.f += +x.fat_g || 0; });
+    tot.cal += t.cal; tot.p += t.p; tot.c += t.c; tot.f += t.f;
+    return '<div class="day-item"><div class="row"><b class="grow">' + esc(ml.meal_name) + (ml.source === 'photo' ? ' 📷' : '') + '</b><span>' + num(t.cal) + ' cal</span>' +
+      '<button class="xbtn" onclick="deleteEntry(\'meals\',' + ml.id + ')" aria-label="Delete meal">✕</button></div>' +
+      (ml.meal_items || []).map(x => '<div class="muted">' + esc(x.food) + (x.portion ? ' · ' + esc(x.portion) : '') + ' — ' + num(x.calories) + ' cal · ' + num(x.protein_g) + 'P ' + num(x.carbs_g) + 'C ' + num(x.fat_g) + 'F</div>').join('') + '</div>';
+  }).join('') : '<div class="empty">No meals logged yet.<br>Scan a photo or type it in.</div>';
+  $('foodTotals').innerHTML = '<div><b>' + num(tot.cal) + '</b><span>cal</span></div><div><b>' + num(tot.p) + 'g</b><span>protein</span></div><div><b>' + num(tot.c) + 'g</b><span>carbs</span></div><div><b>' + num(tot.f) + 'g</b><span>fat</span></div>';
+}
+const MEAL_NAMES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+function guessMeal() { const h = new Date().getHours(); return h < 11 ? 'Breakfast' : h < 15 ? 'Lunch' : h < 21 ? 'Dinner' : 'Snack'; }
+function itemRow(x) {
+  x = x || {};
+  return '<div class="fi"><div class="row"><input class="in grow fi-food" placeholder="Food" value="' + esc(x.food || '') + '" maxlength="80"/><button type="button" class="xbtn" onclick="this.closest(\'.fi\').remove();mealTotals()" aria-label="Remove">✕</button></div>' +
+    '<input class="in fi-portion" placeholder="Portion (e.g. 1 cup)" value="' + esc(x.portion || '') + '" maxlength="60" style="margin-top:6px;"/>' +
+    '<div class="fi-nums">' + [['calories', 'Cal'], ['protein_g', 'Protein g'], ['carbs_g', 'Carbs g'], ['fat_g', 'Fat g']].map(([k, l]) =>
+      '<label><span>' + l + '</span><input class="in fi-' + k + '" type="number" inputmode="decimal" min="0" step="any" value="' + (x[k] != null ? num(x[k]) : '') + '" oninput="mealTotals()"/></label>').join('') + '</div></div>';
+}
+function openMealEditor(items, source, note) {
+  openSheet('<div class="eyebrow" style="color:var(--green)">🍽️ ' + (source === 'photo' ? 'Photo scan — check & edit' : 'Add a meal') + '</div><h2 style="margin-top:4px;">' + esc(fmtDate(FOOD_DATE)) + '</h2>' +
+    (note ? '<p class="muted" style="font-size:0.78rem;">' + esc(note) + '</p>' : '') +
+    '<div class="pick" id="mealName">' + MEAL_NAMES.map(n => '<button type="button" class="pk' + (n === guessMeal() ? ' on' : '') + '" data-v="' + n + '">' + n + '</button>').join('') + '</div>' +
+    '<div id="items">' + (items && items.length ? items.map(itemRow).join('') : itemRow()) + '</div>' +
+    '<button type="button" class="btn ghost block small" onclick="$(\'items\').insertAdjacentHTML(\'beforeend\', itemRow());" style="margin-top:8px;">+ Add another food</button>' +
+    '<div class="meal-tot" id="mealTot"></div>' +
+    '<button class="btn block" id="mealSave" style="margin-top:12px;">Save meal</button><div class="msg err" id="mealMsg"></div>');
+  pickGroup('mealName'); mealTotals();
+  $('mealSave').onclick = () => saveMeal(source || 'manual');
+}
+function readItems() {
+  return [...document.querySelectorAll('#items .fi')].map(r => ({
+    food: r.querySelector('.fi-food').value.trim(), portion: r.querySelector('.fi-portion').value.trim(),
+    calories: +r.querySelector('.fi-calories').value || 0, protein_g: +r.querySelector('.fi-protein_g').value || 0,
+    carbs_g: +r.querySelector('.fi-carbs_g').value || 0, fat_g: +r.querySelector('.fi-fat_g').value || 0
+  })).filter(x => x.food);
+}
+function mealTotals() {
+  const t = readItems().reduce((a, x) => ({ c: a.c + x.calories, p: a.p + x.protein_g, cb: a.cb + x.carbs_g, f: a.f + x.fat_g }), { c: 0, p: 0, cb: 0, f: 0 });
+  if ($('mealTot')) $('mealTot').textContent = 'Meal total: ' + num(t.c) + ' cal · ' + num(t.p) + 'g protein · ' + num(t.cb) + 'g carbs · ' + num(t.f) + 'g fat';
+}
+async function saveMeal(source) {
+  const items = readItems(), b = $('mealSave');
+  if (!items.length) { $('mealMsg').textContent = 'Add at least one food.'; return; }
+  b.disabled = true; b.textContent = 'Saving…';
+  try {
+    const meal = await must(sb.from('meals').insert({ client_id: ME.id, log_date: FOOD_DATE, meal_name: $('mealName').dataset.v || 'Meal', source }).select('id').single());
+    await must(sb.from('meal_items').insert(items.map(x => Object.assign({ client_id: ME.id, meal_id: meal.id }, x))));
+    closeSheet(); toast('Meal saved ✓'); loadFood(); refreshCalIfOpen();
+  } catch (e) { $('mealMsg').textContent = friendlyErr(e); b.disabled = false; b.textContent = 'Save meal'; }
+}
+function startScan() {
+  let ok = false; try { ok = localStorage.getItem('coachos_scan_ok') === '1'; } catch (e) {}
+  if (!ok) {
+    openSheet('<div class="eyebrow">Before your first scan</div><h2 style="margin-top:4px;">How photo scan works</h2>' +
+      '<p class="muted">Your photo is sent to Google\'s Gemini AI to estimate the food and macros. It\'s not saved in this app — only the numbers you approve are.</p>' +
+      '<p class="muted" style="margin-top:8px;">Google may use photos sent through its free service to improve its products, so don\'t include faces or anything private in the picture.</p>' +
+      '<p class="muted" style="margin-top:8px;">AI estimates can be off — always check the numbers before saving.</p>' +
+      '<button class="btn block" style="margin-top:16px;" onclick="try{localStorage.setItem(\'coachos_scan_ok\',\'1\')}catch(e){};closeSheet();startScan()">Got it — scan</button>' +
+      '<button class="btn ghost block" style="margin-top:8px;" onclick="closeSheet();openMealEditor()">Type it in instead</button>');
+    return;
+  }
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
+  inp.onchange = () => inp.files[0] && scanPhoto(inp.files[0]);
+  inp.click();
+}
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const s = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.72).split(',')[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+async function scanPhoto(file) {
+  openSheet('<div class="eyebrow">📷 Scanning</div><h2 style="margin-top:4px;">Reading your meal…</h2><div class="spinner"></div><p class="muted" style="text-align:center;">This takes a few seconds.</p>');
+  try {
+    const image = await shrinkImage(file);
+    const { data, error } = await sb.functions.invoke('food-scan', { body: { image, mime: 'image/jpeg' } });
+    let msg = error && error.message;
+    if (error) { try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) {} throw new Error(msg); }
+    if (data.error) throw new Error(data.error);
+    if (!data.items || !data.items.length) throw new Error('Couldn\'t spot any food in that photo. Try again closer, or type it in.');
+    openMealEditor(data.items, 'photo', 'AI estimate' + (data.note ? ' — ' + data.note : '') + '. Fix anything that looks off, then save.');
+  } catch (e) {
+    const m = /not found|404|Failed to send/i.test(String(e.message)) ? 'Photo scan isn\'t switched on yet — type it in for now.' : friendlyErr(e);
+    openSheet('<div class="eyebrow" style="color:var(--red)">Scan didn\'t work</div><h2 style="margin-top:4px;">Let\'s type it in</h2><p class="muted">' + esc(m) + '</p>' +
+      '<button class="btn block" style="margin-top:16px;" onclick="closeSheet();openMealEditor()">Type it in</button><button class="btn ghost block" style="margin-top:8px;" onclick="closeSheet();startScan()">Try another photo</button>');
+  }
+}
+
+/* ════════════════════ COACH · LIBRARY (exercises + HIIT) ════════════════════ */
+let EXERCISES = [], HIITS = [];
+async function loadLibrary() {
+  const [e, h] = await Promise.all([sb.from('exercises').select('*').order('name'), sb.from('hiit_workouts').select('*').order('name')]);
+  if (!e.error) EXERCISES = e.data; if (!h.error) HIITS = h.data;
+  return !(e.error || h.error);
+}
+let LIB_Q = '', LIB_TAB = 'ex';
+async function renderLibrary() {
+  $('screen').innerHTML = '<div class="eyebrow">Coach</div><h1>Library</h1>' +
+    '<div class="seg"><button class="' + (LIB_TAB === 'ex' ? 'on' : '') + '" onclick="LIB_TAB=\'ex\';renderLibrary()">Exercises</button><button class="' + (LIB_TAB === 'hiit' ? 'on' : '') + '" onclick="LIB_TAB=\'hiit\';renderLibrary()">HIIT workouts</button></div>' +
+    '<div id="libBody"><div class="empty">Loading…</div></div>';
+  await loadLibrary(); if (TAB === 'library') paintLibrary();
+}
+function paintLibrary() {
+  const body = $('libBody'); if (!body) return;
+  if (LIB_TAB === 'hiit') {
+    body.innerHTML = '<button class="btn block" onclick="editHiit()">+ New HIIT workout</button><div style="margin-top:12px;">' +
+      (HIITS.length ? HIITS.map(h => '<button class="card li" onclick="editHiit(' + h.id + ')"><b>⚡ ' + esc(h.name) + '</b><span class="muted">' + h.rounds + ' rounds · ' + h.work_seconds + 's work / ' + h.rest_seconds + 's rest · ' + (h.moves || []).length + ' moves</span></button>').join('')
+        : '<div class="empty">No HIIT workouts yet.</div>') + '</div>';
+    return;
+  }
+  const q = LIB_Q.toLowerCase(), list = EXERCISES.filter(x => !q || (x.name + ' ' + x.muscle_group).toLowerCase().includes(q));
+  const groups = {}; list.forEach(x => (groups[x.muscle_group || 'Other'] = groups[x.muscle_group || 'Other'] || []).push(x));
+  body.innerHTML = '<div class="row"><input class="in grow" id="libQ" placeholder="Search ' + EXERCISES.length + ' exercises" value="' + esc(LIB_Q) + '"/><button class="btn" onclick="editExercise()">+ New</button></div>' +
+    (EXERCISES.length ? '' : '<div class="card" style="margin-top:12px;"><p class="muted">Your library is empty. Start with ready-made exercises, HIIT workouts and 2, 3 and 4-day phased templates — you can edit everything after.</p><button class="btn block" style="margin-top:10px;" onclick="seedStarter(this)">Add starter library & templates</button></div>') +
+    '<div id="libList">' + Object.keys(groups).sort().map(g => '<div class="grp">' + esc(g) + '</div>' + groups[g].map(x =>
+      '<button class="card li" onclick="editExercise(' + x.id + ')"><b>' + esc(x.name) + '</b>' + (x.instructions ? '<span class="muted">' + esc(x.instructions.slice(0, 90)) + (x.instructions.length > 90 ? '…' : '') + '</span>' : '') + '</button>').join('')).join('') + '</div>';
+  const inp = $('libQ'); inp.oninput = () => { LIB_Q = inp.value; const pos = inp.selectionStart; paintLibrary(); const n = $('libQ'); n.focus(); n.setSelectionRange(pos, pos); };
+}
+const MUSCLES = ['Legs', 'Glutes', 'Back', 'Chest', 'Shoulders', 'Arms', 'Core', 'Full body', 'Conditioning'];
+function editExercise(id) {
+  const x = EXERCISES.find(e => e.id === id) || { name: '', muscle_group: 'Legs', instructions: '', video_url: '' };
+  openSheet('<div class="eyebrow">Library</div><h2 style="margin-top:4px;">' + (id ? 'Edit exercise' : 'New exercise') + '</h2><form id="exForm">' +
+    '<label class="f" for="exName">Name</label><input class="in" id="exName" required maxlength="80" value="' + esc(x.name) + '"/>' +
+    '<label class="f" for="exGroup">Muscle group</label><select class="in" id="exGroup">' + MUSCLES.concat(MUSCLES.includes(x.muscle_group) ? [] : [x.muscle_group]).map(m => '<option' + (m === x.muscle_group ? ' selected' : '') + '>' + esc(m) + '</option>').join('') + '</select>' +
+    '<label class="f" for="exIns">Short instructions</label><textarea class="in" id="exIns" rows="3" maxlength="500">' + esc(x.instructions) + '</textarea>' +
+    '<label class="f" for="exVid">Video link (optional)</label><input class="in" id="exVid" type="url" placeholder="https://…" value="' + esc(x.video_url || '') + '"/>' +
+    '<p class="muted" style="font-size:0.72rem;margin-top:4px;">Leave blank and clients get a YouTube search button instead.</p>' +
+    '<button class="btn block" style="margin-top:14px;">Save</button>' + (id ? '<button type="button" class="btn danger block" style="margin-top:8px;" onclick="delExercise(' + id + ')">Delete</button>' : '') + '<div class="msg err" id="exMsg"></div></form>');
+  $('exForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const row = { name: $('exName').value.trim(), muscle_group: $('exGroup').value, instructions: $('exIns').value.trim(), video_url: $('exVid').value.trim() || null };
+    try { await must(id ? sb.from('exercises').update(row).eq('id', id) : sb.from('exercises').insert(row)); closeSheet(); toast('Saved ✓'); renderLibrary(); }
+    catch (err) { $('exMsg').textContent = friendlyErr(err); }
+  });
+}
+async function delExercise(id) {
+  if (!confirm('Delete this exercise from the library? Programs that use it keep their slot but lose the name.')) return;
+  try { await must(sb.from('exercises').delete().eq('id', id)); closeSheet(); renderLibrary(); } catch (e) { alert(friendlyErr(e)); }
+}
+function editHiit(id) {
+  const h = HIITS.find(x => x.id === id) || { name: '', rounds: 8, work_seconds: 40, rest_seconds: 20, moves: [], notes: '' };
+  openSheet('<div class="eyebrow" style="color:var(--red)">⚡ HIIT</div><h2 style="margin-top:4px;">' + (id ? 'Edit HIIT workout' : 'New HIIT workout') + '</h2><form id="hForm">' +
+    '<label class="f" for="hName">Name</label><input class="in" id="hName" required maxlength="80" value="' + esc(h.name) + '"/>' +
+    '<div class="three"><label><span class="f">Rounds</span><input class="in" id="hR" type="number" min="1" max="50" value="' + h.rounds + '"/></label>' +
+    '<label><span class="f">Work sec</span><input class="in" id="hW" type="number" min="5" max="600" value="' + h.work_seconds + '"/></label>' +
+    '<label><span class="f">Rest sec</span><input class="in" id="hRe" type="number" min="0" max="600" value="' + h.rest_seconds + '"/></label></div>' +
+    '<label class="f" for="hMoves">Moves (one per line, they rotate each round)</label><textarea class="in" id="hMoves" rows="5">' + esc((h.moves || []).join('\n')) + '</textarea>' +
+    '<label class="f" for="hNotes">Notes</label><input class="in" id="hNotes" maxlength="300" value="' + esc(h.notes) + '"/>' +
+    '<button class="btn block" style="margin-top:14px;">Save</button>' + (id ? '<button type="button" class="btn danger block" style="margin-top:8px;" onclick="delHiit(' + id + ')">Delete</button>' : '') + '<div class="msg err" id="hMsg"></div></form>');
+  $('hForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const row = { name: $('hName').value.trim(), rounds: +$('hR').value, work_seconds: +$('hW').value, rest_seconds: +$('hRe').value, moves: $('hMoves').value.split('\n').map(s => s.trim()).filter(Boolean), notes: $('hNotes').value.trim() };
+    try { await must(id ? sb.from('hiit_workouts').update(row).eq('id', id) : sb.from('hiit_workouts').insert(row)); closeSheet(); toast('Saved ✓'); LIB_TAB = 'hiit'; if (TAB === 'library') renderLibrary(); else await loadLibrary(); }
+    catch (err) { $('hMsg').textContent = friendlyErr(err); }
+  });
+}
+async function delHiit(id) {
+  if (!confirm('Delete this HIIT workout?')) return;
+  try { await must(sb.from('hiit_workouts').delete().eq('id', id)); closeSheet(); renderLibrary(); } catch (e) { alert(friendlyErr(e)); }
+}
+
+/* ════════════════════ PROGRAMS: load / copy / assign ════════════════════ */
+async function loadProgram(pid) {
+  const [p, ph, d, x] = await Promise.all([
+    sb.from('programs').select('*').eq('id', pid).single(),
+    sb.from('program_phases').select('*').eq('program_id', pid).order('phase_number'),
+    sb.from('program_days').select('*').eq('program_id', pid).order('day_number'),
+    sb.from('program_exercises').select('*, exercises(name, muscle_group, instructions, video_url)').eq('program_id', pid).order('sort_order')
+  ]);
+  const err = p.error || ph.error || d.error || x.error; if (err) throw err;
+  return { program: p.data, phases: ph.data, days: d.data, exercises: x.data };
+}
+/* Deep copy a program (template → template, or template → client). */
+async function copyProgram(pid, opts) {
+  const src = await loadProgram(pid), P = src.program;
+  const np = await must(sb.from('programs').insert({
+    name: opts.name || P.name, days_per_week: P.days_per_week, is_template: !opts.client_id, client_id: opts.client_id || null,
+    copied_from: P.id, start_date: opts.client_id ? todayStr() : null, is_active: true, notes: P.notes
+  }).select('id').single());
+  const phaseMap = {}, dayMap = {};
+  if (src.phases.length) {
+    const rows = await must(sb.from('program_phases').insert(src.phases.map(x => ({ program_id: np.id, phase_number: x.phase_number, name: x.name, weeks: x.weeks, notes: x.notes }))).select('id, phase_number'));
+    src.phases.forEach(x => phaseMap[x.id] = rows.find(r => r.phase_number === x.phase_number).id);
+  }
+  for (const dd of src.days) {   // one at a time keeps the id mapping simple and safe
+    const r = await must(sb.from('program_days').insert({ program_id: np.id, phase_id: phaseMap[dd.phase_id], day_number: dd.day_number, title: dd.title, kind: dd.kind, hiit_workout_id: dd.hiit_workout_id }).select('id').single());
+    dayMap[dd.id] = r.id;
+  }
+  if (src.exercises.length) await must(sb.from('program_exercises').insert(src.exercises.map(e => ({
+    program_id: np.id, program_day_id: dayMap[e.program_day_id], exercise_id: e.exercise_id, sort_order: e.sort_order, sets: e.sets, reps: e.reps, tempo: e.tempo, rest_seconds: e.rest_seconds, notes: e.notes
+  }))));
+  return np.id;
+}
+
+let PROGRAMS = [];
+async function renderPrograms() {
+  $('screen').innerHTML = '<div class="eyebrow">Coach</div><h1>Programs</h1><button class="btn block" onclick="newTemplate()">+ New template</button><div id="progList" style="margin-top:12px;"><div class="empty">Loading…</div></div>';
+  const { data, error } = await sb.from('programs').select('id, name, days_per_week, is_template, client_id, is_active, created_at').order('created_at', { ascending: false });
+  if (error) { $('progList').innerHTML = '<div class="empty">Couldn\'t load programs.</div>'; return; }
+  PROGRAMS = data; if (!CLIENTS.length) { const c = await sb.from('profiles').select('id, email, full_name, role, active').eq('role', 'client').order('full_name'); if (!c.error) CLIENTS = c.data; }
+  if (TAB !== 'programs') return;
+  const t = data.filter(p => p.is_template), a = data.filter(p => !p.is_template && p.is_active);
+  const cname = id => { const c = CLIENTS.find(x => x.id === id); return c ? (c.full_name || c.email) : 'Client'; };
+  $('progList').innerHTML = '<div class="grp">Templates</div>' + (t.length ? t.map(p => '<div class="card"><div class="row"><b class="grow">' + esc(p.name) + '</b><span class="chip on">' + p.days_per_week + '-day</span></div>' +
+      '<div class="client-actions"><button class="btn small" onclick="openProgramEditor(' + p.id + ')">Edit</button><button class="btn ghost small" onclick="dupTemplate(' + p.id + ', this)">Copy</button><button class="btn ghost small" onclick="openAssign(' + p.id + ')">Assign to client</button></div></div>').join('')
+      : '<div class="card"><p class="muted">No templates yet. Go to <b>Library</b> and tap <b>Add starter library & templates</b>, or make one with <b>+ New template</b>.</p></div>') +
+    '<div class="grp">Assigned to clients</div>' + (a.length ? a.map(p => '<button class="card li" onclick="openProgramEditor(' + p.id + ')"><b>' + esc(cname(p.client_id)) + '</b><span class="muted">' + esc(p.name) + ' · ' + p.days_per_week + '-day</span></button>').join('') : '<div class="empty" style="padding:14px;">None yet.</div>');
+}
+function newTemplate() {
+  openSheet('<div class="eyebrow">New template</div><h2 style="margin-top:4px;">Program basics</h2><form id="ntForm">' +
+    '<label class="f" for="ntName">Name</label><input class="in" id="ntName" required maxlength="80" placeholder="e.g. 3-Day Glute Focus"/>' +
+    '<label class="f">Days per week</label><div class="pick" id="ntDays"><button type="button" class="pk" data-v="2">2-day</button><button type="button" class="pk on" data-v="3">3-day</button><button type="button" class="pk" data-v="4">4-day</button></div>' +
+    '<label class="f" for="ntPh">Number of phases</label><input class="in" id="ntPh" type="number" min="1" max="12" value="3"/>' +
+    '<button class="btn block" style="margin-top:14px;">Create</button><div class="msg err" id="ntMsg"></div></form>');
+  pickGroup('ntDays');
+  $('ntForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const dpw = +$('ntDays').dataset.v, n = Math.max(1, Math.min(12, +$('ntPh').value || 1));
+      const p = await must(sb.from('programs').insert({ name: $('ntName').value.trim(), days_per_week: dpw, is_template: true }).select('id').single());
+      for (let i = 1; i <= n; i++) await addPhaseRows(p.id, i, dpw);
+      closeSheet(); openProgramEditor(p.id);
+    } catch (err) { $('ntMsg').textContent = friendlyErr(err); }
+  });
+}
+async function addPhaseRows(pid, num, dpw, copyFrom) {
+  const ph = await must(sb.from('program_phases').insert({ program_id: pid, phase_number: num, name: 'Phase ' + num, weeks: 4 }).select('id').single());
+  for (let d = 1; d <= dpw; d++) {
+    const src = copyFrom && copyFrom.days.find(x => x.day_number === d);
+    const day = await must(sb.from('program_days').insert({ program_id: pid, phase_id: ph.id, day_number: d, title: src ? src.title : 'Day ' + d, kind: 'strength' }).select('id').single());
+    if (src) { const ex = copyFrom.exercises.filter(x => x.program_day_id === src.id); if (ex.length) await must(sb.from('program_exercises').insert(ex.map(x => ({ program_id: pid, program_day_id: day.id, exercise_id: x.exercise_id, sort_order: x.sort_order, sets: x.sets, reps: x.reps, tempo: x.tempo, rest_seconds: x.rest_seconds, notes: x.notes })))); }
+  }
+}
+async function dupTemplate(pid, btn) {
+  btn.disabled = true; btn.textContent = 'Copying…';
+  try { const p = await must(sb.from('programs').select('name').eq('id', pid).single()); const id = await copyProgram(pid, { name: 'Copy of ' + p.name }); toast('Copied ✓'); openProgramEditor(id); }
+  catch (e) { alert(friendlyErr(e)); btn.disabled = false; btn.textContent = 'Copy'; }
+}
+async function openAssign(pid, clientId) {
+  if (!CLIENTS.length) { const c = await sb.from('profiles').select('id, email, full_name, role, active').eq('role', 'client').order('full_name'); if (!c.error) CLIENTS = c.data; }
+  const tr = await sb.from('programs').select('id, name, days_per_week, is_template').eq('is_template', true).order('name');
+  const templates = tr.data || [];
+  openSheet('<div class="eyebrow">Assign program</div><h2 style="margin-top:4px;">Give a client a program</h2><form id="asForm">' +
+    '<label class="f" for="asT">Template</label><select class="in" id="asT">' + templates.map(t => '<option value="' + t.id + '"' + (t.id === pid ? ' selected' : '') + '>' + esc(t.name) + ' (' + t.days_per_week + '-day)</option>').join('') + '</select>' +
+    '<label class="f" for="asC">Client</label><select class="in" id="asC">' + CLIENTS.filter(c => c.active).map(c => '<option value="' + c.id + '"' + (c.id === clientId ? ' selected' : '') + '>' + esc(c.full_name || c.email) + '</option>').join('') + '</select>' +
+    '<p class="muted" style="font-size:0.75rem;margin-top:8px;">The client gets their own copy, so you can tweak it for them without changing the template. Their old program is archived (logs are kept).</p>' +
+    '<button class="btn block" style="margin-top:14px;" id="asBtn">Assign</button><div class="msg err" id="asMsg"></div></form>');
+  if (!templates.length) $('asMsg').textContent = 'Make a template first (Programs → + New template, or Library → starter templates).';
+  $('asForm').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('asBtn'), cid = $('asC').value, tid = +$('asT').value;
+    if (!cid || !tid) return;
+    b.disabled = true; b.textContent = 'Assigning…';
+    try {
+      const c = CLIENTS.find(x => x.id === cid), t = templates.find(x => x.id === tid);
+      await must(sb.from('programs').update({ is_active: false }).eq('client_id', cid).eq('is_active', true));
+      const id = await copyProgram(tid, { client_id: cid, name: t.name });
+      closeSheet(); toast('Assigned to ' + (c.full_name || c.email) + ' ✓'); openProgramEditor(id);
+    } catch (err) { $('asMsg').textContent = friendlyErr(err); b.disabled = false; b.textContent = 'Assign'; }
+  });
+}
+async function openClientProgram(cid) {
+  const { data } = await sb.from('programs').select('id').eq('client_id', cid).eq('is_active', true).order('created_at', { ascending: false }).limit(1);
+  if (data && data.length) openProgramEditor(data[0].id); else openAssign(null, cid);
+}
+
+/* ════════════════════ PROGRAM EDITOR (coach) ════════════════════ */
+let PE = null, PE_PHASE = null;
+async function openProgramEditor(pid) {
+  TAB = 'programs'; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'programs'));
+  $('screen').innerHTML = '<div class="empty">Loading…</div>';
+  try { if (!EXERCISES.length || !HIITS.length) await loadLibrary(); PE = await loadProgram(pid); } catch (e) { $('screen').innerHTML = '<div class="empty">' + esc(friendlyErr(e)) + '</div>'; return; }
+  if (!PE.phases.find(p => p.id === PE_PHASE)) PE_PHASE = PE.phases.length ? PE.phases[0].id : null;
+  paintEditor();
+}
+function paintEditor() {
+  const P = PE.program, cl = P.client_id ? CLIENTS.find(c => c.id === P.client_id) : null;
+  const phase = PE.phases.find(p => p.id === PE_PHASE);
+  const days = PE.days.filter(d => d.phase_id === PE_PHASE).sort((a, b) => a.day_number - b.day_number);
+  $('screen').innerHTML = '<button class="btn ghost small" onclick="go(\'programs\')" style="margin-bottom:10px;">← Programs</button>' +
+    '<div class="eyebrow">' + (P.is_template ? 'Template' : 'Program for ' + esc(cl ? (cl.full_name || cl.email) : 'client')) + ' · ' + P.days_per_week + '-day</div>' +
+    '<div class="row"><h1 class="grow" style="margin-bottom:6px;">' + esc(P.name) + '</h1><button class="btn ghost small" onclick="renameProgram()">Rename</button></div>' +
+    (P.is_template ? '<div class="row" style="margin-bottom:10px;"><button class="btn small grow" onclick="openAssign(' + P.id + ')">Assign to client</button><button class="btn ghost small grow" onclick="dupTemplate(' + P.id + ', this)">Copy</button></div>' : '') +
+    '<div class="phases">' + PE.phases.map(p => '<button class="' + (p.id === PE_PHASE ? 'on' : '') + '" onclick="PE_PHASE=' + p.id + ';paintEditor()">' + esc(p.name || 'Phase ' + p.phase_number) + '</button>').join('') +
+      '<button onclick="addPhase()">+ Phase</button></div>' +
+    (phase ? '<div class="card"><div class="row"><div class="grow"><b>' + esc(phase.name) + '</b><div class="muted" style="font-size:0.78rem;">' + phase.weeks + ' weeks' + (phase.notes ? ' · ' + esc(phase.notes) : '') + '</div></div><button class="btn ghost small" onclick="editPhase()">Edit</button></div></div>' +
+      days.map(d => dayBlock(d)).join('') +
+      '<button class="btn ghost block" onclick="addHiitDay()" style="margin-top:6px;">+ Add HIIT day to this phase</button>' : '<div class="empty">No phases yet. Tap + Phase.</div>') +
+    (P.is_template ? '' : '<button class="btn danger block" style="margin-top:18px;" onclick="archiveProgram()">Remove program from client</button>') +
+    (P.is_template ? '<button class="btn danger block" style="margin-top:18px;" onclick="deleteTemplate()">Delete template</button>' : '');
+}
+function dayBlock(d) {
+  const ex = PE.exercises.filter(x => x.program_day_id === d.id).sort((a, b) => a.sort_order - b.sort_order);
+  if (d.kind === 'hiit') {
+    const h = HIITS.find(x => x.id === d.hiit_workout_id);
+    return '<div class="card day-card hiit"><div class="row"><b class="grow">⚡ ' + esc(d.title || 'HIIT') + '</b><button class="xbtn" onclick="delDay(' + d.id + ')" aria-label="Remove day">✕</button></div>' +
+      '<div class="muted" style="font-size:0.8rem;">' + (h ? esc(h.name) + ' · ' + h.rounds + ' × ' + h.work_seconds + 's / ' + h.rest_seconds + 's' : 'HIIT workout was deleted — remove this day') + '</div></div>';
+  }
+  return '<div class="card day-card"><div class="row"><b class="grow">🏋️ Day ' + d.day_number + (d.title && d.title !== 'Day ' + d.day_number ? ' · ' + esc(d.title) : '') + '</b><button class="btn ghost small" onclick="renameDay(' + d.id + ')">Name</button></div>' +
+    (ex.length ? ex.map((x, i) => '<div class="pe-row"><div class="grow" onclick="editSlot(' + x.id + ')"><b>' + (i + 1) + '. ' + esc(x.exercises ? x.exercises.name : '(deleted exercise)') + '</b>' +
+      '<span class="muted">' + x.sets + ' × ' + esc(x.reps) + (x.tempo ? ' · tempo ' + esc(x.tempo) : '') + (x.rest_seconds ? ' · rest ' + x.rest_seconds + 's' : '') + '</span></div>' +
+      '<button class="mv" onclick="moveSlot(' + x.id + ',-1)" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button class="mv" onclick="moveSlot(' + x.id + ',1)" aria-label="Move down"' + (i < ex.length - 1 ? '' : ' disabled') + '>↓</button></div>').join('')
+      : '<div class="muted" style="padding:8px 0;font-size:0.82rem;">No exercises yet.</div>') +
+    '<button class="btn small block" style="margin-top:8px;" onclick="editSlot(null,' + d.id + ')">+ Exercise</button></div>';
+}
+async function reloadEditor() { try { PE = await loadProgram(PE.program.id); paintEditor(); } catch (e) { toast(friendlyErr(e)); } }
+async function renameProgram() { const n = prompt('Program name', PE.program.name); if (!n || !n.trim()) return; try { await must(sb.from('programs').update({ name: n.trim() }).eq('id', PE.program.id)); reloadEditor(); } catch (e) { alert(friendlyErr(e)); } }
+async function renameDay(id) { const d = PE.days.find(x => x.id === id), n = prompt('Day name (e.g. Lower A · Glutes)', d.title); if (n == null) return; try { await must(sb.from('program_days').update({ title: n.trim() || 'Day ' + d.day_number }).eq('id', id)); reloadEditor(); } catch (e) { alert(friendlyErr(e)); } }
+async function addPhase() {
+  const n = PE.phases.length ? Math.max(...PE.phases.map(p => p.phase_number)) + 1 : 1;
+  const last = PE.phases[PE.phases.length - 1];
+  const copy = last && confirm('Start Phase ' + n + ' as a copy of ' + (last.name || 'the last phase') + '?\n\nOK = copy it · Cancel = start empty');
+  try {
+    await addPhaseRows(PE.program.id, n, PE.program.days_per_week, copy ? { days: PE.days.filter(d => d.phase_id === last.id && d.kind === 'strength'), exercises: PE.exercises } : null);
+    PE = await loadProgram(PE.program.id); PE_PHASE = PE.phases[PE.phases.length - 1].id; paintEditor();
+  } catch (e) { alert(friendlyErr(e)); }
+}
+function editPhase() {
+  const p = PE.phases.find(x => x.id === PE_PHASE);
+  openSheet('<div class="eyebrow">Phase</div><h2 style="margin-top:4px;">' + esc(p.name) + '</h2><form id="phForm">' +
+    '<label class="f" for="phName">Name</label><input class="in" id="phName" maxlength="60" value="' + esc(p.name) + '"/>' +
+    '<label class="f" for="phW">Weeks</label><input class="in" id="phW" type="number" min="1" max="52" value="' + p.weeks + '"/>' +
+    '<label class="f" for="phN">Notes for the client</label><textarea class="in" id="phN" rows="3" maxlength="500">' + esc(p.notes) + '</textarea>' +
+    '<button class="btn block" style="margin-top:14px;">Save</button>' + (PE.phases.length > 1 ? '<button type="button" class="btn danger block" style="margin-top:8px;" onclick="delPhase()">Delete phase</button>' : '') + '<div class="msg err" id="phMsg"></div></form>');
+  $('phForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await must(sb.from('program_phases').update({ name: $('phName').value.trim() || 'Phase ' + p.phase_number, weeks: +$('phW').value || 4, notes: $('phN').value.trim() }).eq('id', p.id)); closeSheet(); reloadEditor(); }
+    catch (err) { $('phMsg').textContent = friendlyErr(err); }
+  });
+}
+async function delPhase() {
+  if (!confirm('Delete this whole phase and its days?')) return;
+  try { await must(sb.from('program_phases').delete().eq('id', PE_PHASE)); closeSheet(); PE_PHASE = null; reloadEditor(); } catch (e) { alert(friendlyErr(e)); }
+}
+function editSlot(id, dayId) {
+  const x = id ? PE.exercises.find(e => e.id === id) : { exercise_id: null, sets: 3, reps: '10-12', tempo: '', rest_seconds: 60, notes: '' };
+  dayId = dayId || x.program_day_id;
+  openSheet('<div class="eyebrow">' + (id ? 'Edit exercise' : 'Add exercise') + '</div><h2 style="margin-top:4px;">Pick from your library</h2><form id="slForm">' +
+    '<input class="in" id="slQ" placeholder="Search…" autocomplete="off"/><select class="in" id="slEx" size="6" style="margin-top:6px;height:auto;" required></select>' +
+    '<p class="muted" style="font-size:0.72rem;margin-top:4px;">Not there? Add it in Library first.</p>' +
+    '<div class="three"><label><span class="f">Sets</span><input class="in" id="slS" type="number" min="1" max="20" value="' + x.sets + '"/></label>' +
+    '<label><span class="f">Reps</span><input class="in" id="slR" maxlength="20" value="' + esc(x.reps) + '" placeholder="10-12"/></label>' +
+    '<label><span class="f">Rest sec</span><input class="in" id="slRe" type="number" min="0" max="600" value="' + (x.rest_seconds ?? '') + '"/></label></div>' +
+    '<label class="f" for="slT">Tempo (optional, e.g. 3-1-1-0)</label><input class="in" id="slT" maxlength="20" value="' + esc(x.tempo) + '"/>' +
+    '<label class="f" for="slN">Coaching note (optional)</label><input class="in" id="slN" maxlength="200" value="' + esc(x.notes) + '"/>' +
+    '<button class="btn block" style="margin-top:14px;">Save</button>' + (id ? '<button type="button" class="btn danger block" style="margin-top:8px;" onclick="delSlot(' + id + ')">Remove from day</button>' : '') + '<div class="msg err" id="slMsg"></div></form>');
+  const fill = () => {
+    const q = $('slQ').value.toLowerCase(), cur = +$('slEx').value || x.exercise_id;
+    $('slEx').innerHTML = EXERCISES.filter(e => !q || (e.name + ' ' + e.muscle_group).toLowerCase().includes(q))
+      .map(e => '<option value="' + e.id + '"' + (e.id === cur ? ' selected' : '') + '>' + esc(e.name) + ' — ' + esc(e.muscle_group) + '</option>').join('');
+  };
+  $('slQ').oninput = fill; fill();
+  $('slForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const exId = +$('slEx').value; if (!exId) { $('slMsg').textContent = 'Pick an exercise.'; return; }
+    const sameDay = PE.exercises.filter(v => v.program_day_id === dayId);
+    const row = { exercise_id: exId, sets: +$('slS').value || 3, reps: $('slR').value.trim() || '10', tempo: $('slT').value.trim(), rest_seconds: $('slRe').value === '' ? null : +$('slRe').value, notes: $('slN').value.trim() };
+    try {
+      if (id) await must(sb.from('program_exercises').update(row).eq('id', id));
+      else await must(sb.from('program_exercises').insert(Object.assign({ program_id: PE.program.id, program_day_id: dayId, sort_order: sameDay.length ? Math.max(...sameDay.map(v => v.sort_order)) + 1 : 0 }, row)));
+      closeSheet(); reloadEditor();
+    } catch (err) { $('slMsg').textContent = friendlyErr(err); }
+  });
+}
+async function delSlot(id) { try { await must(sb.from('program_exercises').delete().eq('id', id)); closeSheet(); reloadEditor(); } catch (e) { alert(friendlyErr(e)); } }
+async function moveSlot(id, dir) {
+  const x = PE.exercises.find(e => e.id === id), list = PE.exercises.filter(e => e.program_day_id === x.program_day_id).sort((a, b) => a.sort_order - b.sort_order);
+  const i = list.indexOf(x), j = i + dir; if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  try { await Promise.all(list.map((e, k) => sb.from('program_exercises').update({ sort_order: k }).eq('id', e.id))); reloadEditor(); } catch (e) { toast(friendlyErr(e)); }
+}
+function addHiitDay() {
+  if (!HIITS.length) { alert('Make a HIIT workout first: Library → HIIT workouts.'); return; }
+  openSheet('<div class="eyebrow" style="color:var(--red)">⚡ HIIT day</div><h2 style="margin-top:4px;">Add to this phase</h2><form id="hdForm">' +
+    '<select class="in" id="hdSel">' + HIITS.map(h => '<option value="' + h.id + '">' + esc(h.name) + ' — ' + h.rounds + ' × ' + h.work_seconds + 's/' + h.rest_seconds + 's</option>').join('') + '</select>' +
+    '<button class="btn block" style="margin-top:14px;">Add HIIT day</button><div class="msg err" id="hdMsg"></div></form>');
+  $('hdForm').addEventListener('submit', async e => {
+    e.preventDefault(); const h = HIITS.find(x => x.id === +$('hdSel').value);
+    const n = Math.max(0, ...PE.days.filter(d => d.phase_id === PE_PHASE).map(d => d.day_number)) + 1;
+    try { await must(sb.from('program_days').insert({ program_id: PE.program.id, phase_id: PE_PHASE, day_number: n, title: h.name, kind: 'hiit', hiit_workout_id: h.id })); closeSheet(); reloadEditor(); }
+    catch (err) { $('hdMsg').textContent = friendlyErr(err); }
+  });
+}
+async function delDay(id) { if (!confirm('Remove this HIIT day?')) return; try { await must(sb.from('program_days').delete().eq('id', id)); reloadEditor(); } catch (e) { alert(friendlyErr(e)); } }
+async function archiveProgram() {
+  if (!confirm('Remove this program from the client? Their logged workouts are kept.')) return;
+  try { await must(sb.from('programs').update({ is_active: false }).eq('id', PE.program.id)); toast('Removed'); go('programs'); } catch (e) { alert(friendlyErr(e)); }
+}
+async function deleteTemplate() {
+  if (!confirm('Delete this template? Programs already assigned to clients are not affected.')) return;
+  try { await must(sb.from('programs').delete().eq('id', PE.program.id)); toast('Deleted'); go('programs'); } catch (e) { alert(friendlyErr(e)); }
+}
+
+/* ════════════════════ STARTER LIBRARY + TEMPLATES (one tap) ════════════════════ */
+const STARTER_EX = [
+  ['Goblet Squat', 'Legs', 'Hold a dumbbell at your chest. Sit between your heels, chest tall, knees track over toes. Drive up through mid-foot.'],
+  ['Romanian Deadlift', 'Glutes', 'Soft knees, push hips back with a flat back until you feel your hamstrings. Squeeze glutes to stand.'],
+  ['Hip Thrust', 'Glutes', 'Upper back on a bench, bar or DB on hips. Tuck chin and ribs, drive hips up, pause and squeeze at the top.'],
+  ['Reverse Lunge', 'Legs', 'Step back, lower the back knee toward the floor, front shin vertical. Push through the front heel to return.'],
+  ['Bulgarian Split Squat', 'Legs', 'Back foot on a bench. Lower straight down, slight forward lean for more glute. Control every rep.'],
+  ['Leg Press', 'Legs', 'Feet shoulder-width, lower until hips almost roll off the pad, press without locking knees.'],
+  ['Step-Up', 'Glutes', 'Whole foot on the box, lean slightly forward, drive through the heel. Don\'t push off the back leg.'],
+  ['Glute Bridge', 'Glutes', 'On your back, feet flat. Brace, drive hips up, squeeze 1 second at the top.'],
+  ['Cable Kickback', 'Glutes', 'Ankle strap on, slight hinge. Kick back and up using the glute, no lower-back arch.'],
+  ['Lat Pulldown', 'Back', 'Chest up, pull the bar to your upper chest, elbows down and in. Control it up.'],
+  ['Seated Cable Row', 'Back', 'Tall spine, pull handles to your belly button, squeeze shoulder blades, slow return.'],
+  ['One-Arm DB Row', 'Back', 'Hand and knee on bench, flat back. Pull the dumbbell to your hip, not your chest.'],
+  ['DB Bench Press', 'Chest', 'Shoulder blades pinned back. Lower to chest level, press up and slightly in.'],
+  ['Push-Up', 'Chest', 'Hands under shoulders, body in one line. Lower chest to the floor, push away. Elevate hands to make it easier.'],
+  ['Incline DB Press', 'Chest', 'Bench at 30°. Lower to upper chest, press up without flaring elbows.'],
+  ['DB Shoulder Press', 'Shoulders', 'Ribs down, press overhead until arms are straight, lower to ear level.'],
+  ['Lateral Raise', 'Shoulders', 'Slight bend in elbows, raise to shoulder height leading with elbows, slow down.'],
+  ['Face Pull', 'Shoulders', 'Rope at face height. Pull toward your forehead, elbows high, rotate hands back.'],
+  ['DB Biceps Curl', 'Arms', 'Elbows pinned at your sides, curl up, slow 3-second lower.'],
+  ['Triceps Rope Pushdown', 'Arms', 'Elbows at your sides, push down and spread the rope at the bottom.'],
+  ['Plank', 'Core', 'Forearms down, squeeze glutes, ribs tucked. Hold a straight line.'],
+  ['Dead Bug', 'Core', 'Low back pressed into the floor. Extend opposite arm and leg slowly, return, switch.'],
+  ['Pallof Press', 'Core', 'Stand side-on to a cable. Press straight out and resist the twist.'],
+  ['Kettlebell Swing', 'Conditioning', 'Hinge, hike the bell back, snap hips forward. Arms just guide — power comes from the hips.'],
+  ['Jump Squat', 'Conditioning', 'Quarter squat, jump, land soft and go straight into the next rep.'],
+  ['Mountain Climber', 'Conditioning', 'High plank, drive knees to chest fast, hips stay low.'],
+  ['Burpee', 'Conditioning', 'Squat, hands down, jump back to plank, jump feet in, jump up.'],
+  ['High Knees', 'Conditioning', 'Run in place, knees to hip height, quick feet.']
+];
+const STARTER_HIIT = [
+  { name: 'HIIT 20 · Full Body', rounds: 10, work_seconds: 40, rest_seconds: 20, moves: ['Jump Squat', 'Mountain Climber', 'Kettlebell Swing', 'Burpee', 'High Knees'], notes: 'Scale burpees to step-backs if needed.' },
+  { name: 'HIIT 12 · Low Impact', rounds: 12, work_seconds: 30, rest_seconds: 30, moves: ['Kettlebell Swing', 'Step-Up', 'Plank', 'Glute Bridge'], notes: 'No jumping — good for joints and beginners.' }
+];
+/* [exercise, sets, reps, tempo, rest] per day; phases change sets/reps/tempo */
+const PH = [
+  { name: 'Phase 1 · Foundation', weeks: 4, notes: 'Learn the movements. Slow lowering, 2 reps left in the tank.', sets: 3, reps: '12-15', tempo: '3-1-1-0', rest: 60 },
+  { name: 'Phase 2 · Build', weeks: 4, notes: 'Add weight when you hit the top of the rep range with good form.', sets: 3, reps: '10-12', tempo: '2-1-1-0', rest: 75 },
+  { name: 'Phase 3 · Strength', weeks: 4, notes: 'Heavier and fewer reps. Full rest between sets.', sets: 4, reps: '6-8', tempo: '2-0-1-0', rest: 120 }
+];
+const STARTER_TPL = [
+  { name: '2-Day Full Body', dpw: 2, days: [
+    ['Full Body A', ['Goblet Squat', 'DB Bench Press', 'Seated Cable Row', 'Hip Thrust', 'Plank']],
+    ['Full Body B', ['Romanian Deadlift', 'Lat Pulldown', 'DB Shoulder Press', 'Reverse Lunge', 'Dead Bug']]] },
+  { name: '3-Day Full Body', dpw: 3, days: [
+    ['Full Body A', ['Goblet Squat', 'DB Bench Press', 'Seated Cable Row', 'Glute Bridge', 'Plank']],
+    ['Full Body B', ['Romanian Deadlift', 'Lat Pulldown', 'DB Shoulder Press', 'Step-Up', 'Dead Bug']],
+    ['Full Body C', ['Bulgarian Split Squat', 'Incline DB Press', 'One-Arm DB Row', 'Hip Thrust', 'Pallof Press']]] },
+  { name: '4-Day Upper / Lower', dpw: 4, days: [
+    ['Lower A · Quads', ['Goblet Squat', 'Leg Press', 'Reverse Lunge', 'Glute Bridge', 'Plank']],
+    ['Upper A · Push focus', ['DB Bench Press', 'Seated Cable Row', 'DB Shoulder Press', 'Lateral Raise', 'Triceps Rope Pushdown']],
+    ['Lower B · Glutes', ['Romanian Deadlift', 'Hip Thrust', 'Bulgarian Split Squat', 'Cable Kickback', 'Dead Bug']],
+    ['Upper B · Pull focus', ['Lat Pulldown', 'One-Arm DB Row', 'Incline DB Press', 'Face Pull', 'DB Biceps Curl']]] }
+];
+async function seedStarter(btn) {
+  btn.disabled = true; btn.textContent = 'Adding… (about 30 seconds)';
+  try {
+    await loadLibrary();
+    const have = new Set(EXERCISES.map(e => e.name.toLowerCase()));
+    const add = STARTER_EX.filter(e => !have.has(e[0].toLowerCase())).map(([name, muscle_group, instructions]) => ({ name, muscle_group, instructions }));
+    if (add.length) await must(sb.from('exercises').insert(add));
+    const hh = new Set(HIITS.map(h => h.name));
+    const addH = STARTER_HIIT.filter(h => !hh.has(h.name)); if (addH.length) await must(sb.from('hiit_workouts').insert(addH));
+    await loadLibrary();
+    const id = n => (EXERCISES.find(e => e.name === n) || {}).id;
+    const isCore = n => ['Plank', 'Dead Bug', 'Pallof Press'].includes(n);
+    for (const t of STARTER_TPL) {
+      const p = await must(sb.from('programs').insert({ name: t.name, days_per_week: t.dpw, is_template: true, notes: 'Starter template — edit freely.' }).select('id').single());
+      for (let i = 0; i < PH.length; i++) {
+        const ph = await must(sb.from('program_phases').insert({ program_id: p.id, phase_number: i + 1, name: PH[i].name, weeks: PH[i].weeks, notes: PH[i].notes }).select('id').single());
+        for (let d = 0; d < t.days.length; d++) {
+          const day = await must(sb.from('program_days').insert({ program_id: p.id, phase_id: ph.id, day_number: d + 1, title: t.days[d][0], kind: 'strength' }).select('id').single());
+          await must(sb.from('program_exercises').insert(t.days[d][1].map((n, k) => ({
+            program_id: p.id, program_day_id: day.id, exercise_id: id(n), sort_order: k,
+            sets: isCore(n) ? 3 : PH[i].sets, reps: isCore(n) ? (n === 'Plank' ? '30-45 sec' : '8-10 / side') : PH[i].reps,
+            tempo: isCore(n) ? '' : PH[i].tempo, rest_seconds: isCore(n) ? 45 : PH[i].rest, notes: ''
+          }))));
+        }
+      }
+    }
+    toast('Starter library & 3 templates added ✓'); renderLibrary();
+  } catch (e) { alert(friendlyErr(e)); btn.disabled = false; btn.textContent = 'Add starter library & templates'; }
+}
+
+/* ════════════════════ CLIENT · HOME (program) ════════════════════ */
+let MYP = null, MY_PHASE = null;
+async function renderClientHome() {
   const first = (ME.full_name || '').split(' ')[0] || 'there';
   $('screen').innerHTML = '<div class="eyebrow">Welcome back</div><h1>Hey ' + esc(first) + ' 👋</h1>' +
-    '<button class="btn block" onclick="go(\'calendar\')">📅 Open my calendar</button>' +
-    '<div class="card soon" style="margin-top:12px;"><p class="muted"><b>Your program and food log are on the way.</b> ' + esc(COACH_NAME) + ' is setting them up — they\'ll show up here automatically.</p></div>';
+    '<div class="row" style="margin-bottom:14px;"><button class="btn ghost small grow" onclick="openAddCardio()">+ Cardio</button><button class="btn ghost small grow" onclick="openAddMobility()">+ Mobility</button><button class="btn ghost small grow" onclick="go(\'food\')">+ Food</button></div>' +
+    '<div id="myProg"><div class="empty">Loading your program…</div></div>';
+  try {
+    const r = await must(sb.from('programs').select('id').eq('client_id', ME.id).eq('is_active', true).order('created_at', { ascending: false }).limit(1));
+    if (!r.length) { if ($('myProg')) $('myProg').innerHTML = '<div class="card soon"><p class="muted"><b>No program yet.</b> ' + esc(COACH_NAME) + ' will assign one — it\'ll show up here. You can still log cardio, mobility and food.</p></div>'; return; }
+    MYP = await loadProgram(r[0].id);
+    const since = addDays(todayStr(), -6);
+    MYP.recent = await must(sb.from('workout_logs').select('program_day_id, log_date, day_completed').eq('client_id', ME.id).gte('log_date', since).eq('day_completed', true));
+  } catch (e) { if ($('myProg')) $('myProg').innerHTML = '<div class="empty">' + esc(friendlyErr(e)) + '</div>'; return; }
+  if (TAB !== 'home') return;
+  try { MY_PHASE = +localStorage.getItem('coachos_phase_' + MYP.program.id) || null; } catch (e) {}
+  if (!MYP.phases.find(p => p.id === MY_PHASE)) MY_PHASE = MYP.phases.length ? MYP.phases[0].id : null;
+  paintMyProgram();
 }
+function paintMyProgram() {
+  const ph = MYP.phases.find(p => p.id === MY_PHASE), days = MYP.days.filter(d => d.phase_id === MY_PHASE).sort((a, b) => a.day_number - b.day_number);
+  const doneThisWeek = id => MYP.recent.some(r => r.program_day_id === id);
+  $('myProg').innerHTML = '<div class="eyebrow" style="color:var(--grey)">Your program</div><h2 style="margin:2px 0 10px;">' + esc(MYP.program.name) + '</h2>' +
+    (MYP.phases.length > 1 ? '<div class="phases">' + MYP.phases.map(p => '<button class="' + (p.id === MY_PHASE ? 'on' : '') + '" onclick="MY_PHASE=' + p.id + ';try{localStorage.setItem(\'coachos_phase_' + MYP.program.id + '\',' + p.id + ')}catch(e){};paintMyProgram()">' + esc(p.name || 'Phase ' + p.phase_number) + '</button>').join('') + '</div>' : '') +
+    (ph && ph.notes ? '<p class="muted" style="margin-bottom:10px;">' + esc(ph.notes) + '</p>' : '') +
+    days.map(d => {
+      const n = MYP.exercises.filter(x => x.program_day_id === d.id).length, h = d.kind === 'hiit' ? HIITS.find(x => x.id === d.hiit_workout_id) : null, done = doneThisWeek(d.id);
+      return '<button class="card li day-btn' + (done ? ' done' : '') + '" onclick="openWorkout(' + d.id + ')"><div class="row"><b class="grow">' + (d.kind === 'hiit' ? '⚡ ' : '🏋️ ') +
+        (d.kind === 'hiit' ? esc(d.title || 'HIIT') : 'Day ' + d.day_number + (d.title && d.title !== 'Day ' + d.day_number ? ' · ' + esc(d.title) : '')) + '</b>' + (done ? '<span class="chip on">✓ This week</span>' : '') + '</div>' +
+        '<span class="muted">' + (d.kind === 'hiit' ? 'HIIT workout' : n + ' exercises') + '</span></button>';
+    }).join('') + '<p class="muted" style="font-size:0.75rem;margin-top:8px;">✓ = completed in the last 7 days.</p>';
+}
+
+/* ════════════════════ CLIENT · WORKOUT ════════════════════ */
+let WK = null;   // { day, date, log, prev }
+async function openWorkout(dayId, date) {
+  if (!HIITS.length) await loadLibrary();
+  const day = MYP.days.find(d => d.id === dayId);
+  WK = { day, date: date || todayStr(), log: null, sets: [], prev: {} };
+  $('screen').innerHTML = '<div class="empty">Loading…</div>';
+  window.scrollTo(0, 0);
+  try {
+    const logs = await must(sb.from('workout_logs').select('*').eq('client_id', ME.id).eq('program_day_id', dayId).eq('log_date', WK.date));
+    WK.log = logs[0] || null;
+    if (WK.log) WK.sets = await must(sb.from('set_logs').select('*').eq('workout_log_id', WK.log.id).order('set_number'));
+    const pex = MYP.exercises.filter(x => x.program_day_id === dayId).map(x => x.id);
+    if (pex.length) {
+      const prev = await must(sb.from('set_logs').select('program_exercise_id, set_number, weight, reps, workout_log_id, created_at').eq('client_id', ME.id).in('program_exercise_id', pex).order('created_at', { ascending: false }).limit(300));
+      pex.forEach(id => {
+        const rows = prev.filter(r => r.program_exercise_id === id && (!WK.log || r.workout_log_id !== WK.log.id));
+        if (rows.length) { const lid = rows[0].workout_log_id; WK.prev[id] = rows.filter(r => r.workout_log_id === lid).sort((a, b) => a.set_number - b.set_number); }
+      });
+    }
+  } catch (e) { $('screen').innerHTML = '<div class="empty">' + esc(friendlyErr(e)) + '</div>'; return; }
+  paintWorkout();
+}
+const dayLabel = d => d.kind === 'hiit' ? (d.title || 'HIIT') : 'Day ' + d.day_number + (d.title && d.title !== 'Day ' + d.day_number ? ' · ' + d.title : '');
+function paintWorkout() {
+  const d = WK.day, ph = MYP.phases.find(p => p.id === d.phase_id);
+  const ex = MYP.exercises.filter(x => x.program_day_id === d.id).sort((a, b) => a.sort_order - b.sort_order);
+  const done = WK.log && WK.log.day_completed;
+  let body = '';
+  if (d.kind === 'hiit') {
+    const h = HIITS.find(x => x.id === d.hiit_workout_id);
+    body = h ? '<div class="card"><b>⚡ ' + esc(h.name) + '</b><div class="muted" style="margin:6px 0;">' + h.rounds + ' rounds · ' + h.work_seconds + 's work / ' + h.rest_seconds + 's rest</div>' +
+      (h.moves || []).map((m, i) => '<div class="set-row"><span>' + (i + 1) + '. ' + esc(m) + '</span><a class="vid" href="' + ytSearch(m) + '" target="_blank" rel="noopener">▶</a></div>').join('') +
+      (h.notes ? '<p class="muted" style="margin-top:8px;">' + esc(h.notes) + '</p>' : '') +
+      '<button class="btn block" style="margin-top:12px;" onclick="startIntervals(' + h.rounds + ',' + h.work_seconds + ',' + h.rest_seconds + ',' + esc(JSON.stringify(h.moves || [])).replace(/"/g, '&quot;') + ')">▶ Start HIIT timer</button></div>'
+      : '<div class="empty">This HIIT workout was removed. Message your coach.</div>';
+  } else {
+    body = ex.map((x, i) => {
+      const e = x.exercises || { name: '(exercise removed)' }, mine = WK.sets.filter(s => s.program_exercise_id === x.id), prev = WK.prev[x.id];
+      const vid = e.video_url || ytSearch(e.name);
+      let rows = '';
+      for (let s = 1; s <= x.sets; s++) {
+        const m = mine.find(r => r.set_number === s) || {};
+        rows += '<div class="srow"><span class="sn">S' + s + '</span><input class="in" id="w' + x.id + '_' + s + '" type="number" inputmode="decimal" step="any" min="0" placeholder="lb" value="' + (m.weight ?? '') + '"/>' +
+          '<span class="x">×</span><input class="in" id="r' + x.id + '_' + s + '" type="number" inputmode="numeric" min="0" placeholder="reps" value="' + (m.reps ?? '') + '"/></div>';
+      }
+      return '<div class="card ex"><div class="row"><b class="grow">' + (i + 1) + '. ' + esc(e.name) + '</b><a class="vid" href="' + esc(vid) + '" target="_blank" rel="noopener" aria-label="Watch how">▶ How</a></div>' +
+        '<div class="ex-meta">' + x.sets + ' × ' + esc(x.reps) + (x.tempo ? ' · tempo ' + esc(x.tempo) : '') + (x.rest_seconds ? ' · rest ' + x.rest_seconds + 's' : '') + '</div>' +
+        (x.notes ? '<div class="muted" style="font-size:0.8rem;margin-top:4px;">💬 ' + esc(x.notes) + '</div>' : '') +
+        (e.instructions ? '<details><summary>How to do it</summary><p class="muted">' + esc(e.instructions) + '</p></details>' : '') +
+        (prev ? '<div class="prev">Last time: ' + prev.map(r => (r.weight != null ? num(r.weight * 10) / 10 : 'BW') + '×' + (r.reps ?? '–')).join(', ') + '</div>' : '') +
+        rows + '<div class="row" style="margin-top:8px;"><button class="btn small grow" id="sv' + x.id + '" onclick="saveSets(' + x.id + ')">' + (mine.length ? 'Saved ✓ — update' : 'Save sets') + '</button>' +
+        '<button class="btn ghost small" onclick="useTimer(' + x.id + ')">⏱ Timer</button></div></div>';
+    }).join('') || '<div class="empty">No exercises in this day yet.</div>';
+  }
+  $('screen').innerHTML = '<button class="btn ghost small" onclick="go(\'home\')" style="margin-bottom:10px;">← Program</button>' +
+    '<div class="eyebrow">' + esc(ph ? ph.name : '') + '</div><h1>' + esc(dayLabel(d)) + '</h1>' +
+    '<div class="row" style="margin-bottom:12px;"><label class="muted" for="wkDate" style="font-size:0.75rem;">Logging for</label><input class="in grow" id="wkDate" type="date" max="' + todayStr() + '" value="' + WK.date + '" onchange="openWorkout(' + d.id + ', this.value)" style="min-height:40px;padding:6px 10px;"/></div>' +
+    body +
+    '<button class="btn block complete' + (done ? ' is-done' : '') + '" id="dcBtn" onclick="toggleDayCompleted()">' + (done ? '✓ Day completed — tap to undo' : 'Day Completed') + '</button>';
+  showTimerFab(true);
+}
+async function ensureLog() {
+  if (WK.log) return WK.log;
+  const d = WK.day;
+  const row = { client_id: ME.id, log_date: WK.date, program_day_id: d.id, kind: d.kind, title: (MYP.phases.find(p => p.id === d.phase_id) || {}).name ? MYP.phases.find(p => p.id === d.phase_id).name.split('·')[0].trim() + ' · ' + dayLabel(d) : dayLabel(d) };
+  const r = await sb.from('workout_logs').insert(row).select('*').single();
+  if (r.error) {            // already exists (e.g. other device) → load it
+    const again = await must(sb.from('workout_logs').select('*').eq('client_id', ME.id).eq('program_day_id', d.id).eq('log_date', WK.date));
+    if (!again.length) throw r.error; WK.log = again[0];
+  } else WK.log = r.data;
+  return WK.log;
+}
+async function saveSets(pexId) {
+  const x = MYP.exercises.find(e => e.id === pexId), b = $('sv' + pexId);
+  const rows = [];
+  for (let s = 1; s <= x.sets; s++) {
+    const w = $('w' + pexId + '_' + s).value, r = $('r' + pexId + '_' + s).value;
+    if (w === '' && r === '') continue;
+    rows.push({ set_number: s, weight: w === '' ? null : +w, reps: r === '' ? null : Math.round(+r) });
+  }
+  b.disabled = true; b.textContent = 'Saving…';
+  try {
+    const log = await ensureLog();
+    await must(sb.from('set_logs').delete().eq('workout_log_id', log.id).eq('program_exercise_id', pexId));
+    if (rows.length) await must(sb.from('set_logs').insert(rows.map(r => Object.assign({ client_id: ME.id, workout_log_id: log.id, program_exercise_id: pexId, exercise_name: x.exercises ? x.exercises.name : '' }, r))));
+    WK.sets = WK.sets.filter(s => s.program_exercise_id !== pexId).concat(rows.map(r => Object.assign({ program_exercise_id: pexId }, r)));
+    b.textContent = 'Saved ✓ — update';
+    const rest = x.rest_seconds; if (rest && rows.length) startRest(rest);
+  } catch (e) { b.textContent = 'Couldn\'t save — tap to retry'; toast(friendlyErr(e)); }
+  b.disabled = false;
+}
+async function toggleDayCompleted() {
+  const b = $('dcBtn'); b.disabled = true;
+  try {
+    const log = await ensureLog(), val = !log.day_completed;
+    await must(sb.from('workout_logs').update({ day_completed: val, completed_at: val ? new Date().toISOString() : null }).eq('id', log.id));
+    log.day_completed = val;
+    if (val) { MYP.recent.push({ program_day_id: WK.day.id, log_date: WK.date, day_completed: true }); audioDing('done'); endWorkoutMode(); toast('Day completed 💪 Your coach has been notified.'); }
+    else MYP.recent = MYP.recent.filter(r => !(r.program_day_id === WK.day.id && r.log_date === WK.date));
+    paintWorkout();
+  } catch (e) { toast(friendlyErr(e)); b.disabled = false; }
+}
+
+/* ════════════════════ TIMER: rest + tempo set (one panel, separate stops) ════════════════════ */
+const SND = (() => { try { return Object.assign({ on: true, vol: 0.85 }, JSON.parse(localStorage.getItem('coachos_sound') || '{}')); } catch (e) { return { on: true, vol: 0.85 }; } })();
+let ACTX = null, MASTER = null;
+function audioUnlock() {
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  if (!ACTX || ACTX.state === 'closed') {
+    ACTX = new C(); const comp = ACTX.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 10;
+    MASTER = ACTX.createGain(); MASTER.gain.value = SND.vol; MASTER.connect(comp); comp.connect(ACTX.destination);
+  }
+  if (ACTX.state !== 'running') { try { ACTX.resume(); } catch (e) {} }
+  try { const b = ACTX.createBuffer(1, 1, 22050), s = ACTX.createBufferSource(); s.buffer = b; s.connect(ACTX.destination); s.start(0); } catch (e) {}
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+}
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (ACTX && ACTX.state !== 'running') audioUnlock(); }, { capture: true, passive: true }));
+function ensureAudio() { if (!ACTX || ACTX.state === 'closed') return false; if (ACTX.state !== 'running') { try { ACTX.resume(); } catch (e) {} } return SND.on; }
+function tone(f, dur, o) {
+  o = o || {}; if (!ensureAudio()) return;
+  const t0 = o.at != null ? Math.max(o.at, ACTX.currentTime + 0.005) : ACTX.currentTime + 0.01, osc = ACTX.createOscillator(), g = ACTX.createGain(), pk = o.vol ?? 0.7;
+  osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(pk, t0 + 0.006);
+  if (o.bell) g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); else { g.gain.setValueAtTime(pk, t0 + Math.max(0.01, dur - 0.03)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); }
+  osc.connect(g); g.connect(MASTER); osc.start(t0); osc.stop(t0 + dur + 0.03);
+}
+const TEMPO_HZ = { Lower: 392, Pause: 523, Lift: 784, Top: 1047 };
+function audioDing(kind, at, phase) {
+  if (!ensureAudio()) return;
+  const B = x => (at ?? ACTX.currentTime + 0.01) + x;
+  if (kind === 'tick') tone(1000, 0.09, { at, vol: 0.55, type: 'square' });
+  else if (kind === 'end') { tone(880, 0.75, { at: B(0), vol: 1, type: 'square' }); tone(1320, 0.75, { at: B(0), vol: 0.6, type: 'sawtooth' }); tone(880, 0.35, { at: B(0.95), vol: 1, type: 'square' }); }
+  else if (kind === 'go') { tone(880, 0.16, { at: B(0), vol: 0.9, type: 'square' }); tone(1175, 0.22, { at: B(0.2), vol: 0.9, type: 'square' }); }
+  else if (kind === 'rest') tone(440, 0.4, { at, vol: 0.8, type: 'triangle' });
+  else if (kind === 'done') [660, 880, 1320].forEach((f, i) => tone(f, 0.25, { at: B(i * 0.14), vol: 0.7, type: 'triangle' }));
+  else if (kind === 'phase') tone(TEMPO_HZ[phase] || 600, 0.45, { at, vol: 0.9, bell: true });
+  else if (kind === 'count') tone(TEMPO_HZ[phase] || 600, 0.07, { at, vol: 0.3 });
+}
+let WAKE = null, WORKOUT_ON = false;
+async function requestWake() { if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || WAKE) return; try { WAKE = await navigator.wakeLock.request('screen'); WAKE.addEventListener('release', () => WAKE = null); } catch (e) { WAKE = null; } }
+function startWorkoutMode() { WORKOUT_ON = true; requestWake(); }
+function endWorkoutMode() { WORKOUT_ON = false; if (WAKE) { try { WAKE.release(); } catch (e) {} WAKE = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (WORKOUT_ON) requestWake(); if (ACTX) ensureAudio(); if (TEMPO) TEMPO.resync = true; } });
+function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+
+function timerPanel() {
+  let p = $('tPanel'); if (p) return p;
+  document.body.insertAdjacentHTML('beforeend',
+    '<button id="tFab" class="t-fab" onclick="toggleTimer()">⏱ Timer</button>' +
+    '<div id="tPanel" class="t-panel hidden"><div class="row"><b class="grow t-h">Rest</b><button class="xbtn" onclick="toggleTimer(false)" aria-label="Close timer">✕</button></div>' +
+    '<div class="t-big" id="rCount">0:00</div><div class="muted t-sub" id="rSub">Pick a rest time.</div>' +
+    '<div class="t-pre">' + [30, 45, 60, 90, 120].map(s => '<button onclick="startRest(' + s + ')">' + (s < 120 ? s + 's' : '2m') + '</button>').join('') + '</div>' +
+    '<button class="btn danger small block" onclick="stopRest()">Stop rest</button>' +
+    '<div class="t-div"></div><b class="t-h" id="sTitle">Set · tempo</b><div class="muted t-sub" id="sMeta">Tap ⏱ Timer on an exercise.</div>' +
+    '<div class="t-big" id="sCount">–</div><div class="muted t-sub" id="sSub"></div>' +
+    '<div class="set-reps"><span>Reps</span><button onclick="stepReps(-1)" aria-label="Fewer">−</button><b id="sReps">10</b><button onclick="stepReps(1)" aria-label="More">+</button></div>' +
+    '<div class="row" style="margin-top:8px;"><button class="btn small grow" id="sGo" onclick="startSet()">▶ Start set</button><button class="btn danger small grow" onclick="stopSet()">Stop set</button></div>' +
+    '<div class="t-div"></div><div class="row"><button class="btn ghost small" id="sndBtn" onclick="SND.on=!SND.on;saveSnd()"></button><input type="range" id="sndVol" min="0" max="100" class="grow" oninput="SND.vol=this.value/100;if(MASTER)MASTER.gain.value=SND.vol;saveSnd()" aria-label="Volume"/></div></div>');
+  saveSnd(); return $('tPanel');
+}
+function saveSnd() { try { localStorage.setItem('coachos_sound', JSON.stringify(SND)); } catch (e) {} const b = $('sndBtn'); if (b) { b.textContent = SND.on ? '🔊 On' : '🔇 Off'; $('sndVol').value = Math.round(SND.vol * 100); } }
+function toggleTimer(open) { const p = timerPanel(); open = open ?? p.classList.contains('hidden'); p.classList.toggle('hidden', !open); audioUnlock(); }
+function showTimerFab(show) { timerPanel(); $('tFab').classList.toggle('hidden', !show); if (!show) { $('tPanel').classList.add('hidden'); } }
+
+let REST = null;
+function startRest(sec) {
+  audioUnlock(); startWorkoutMode(); timerPanel(); clearInterval(REST && REST.iv);
+  const t0 = Date.now(), end = t0 + sec * 1000, ticks = [3, 2, 1].filter(s => sec > s).map(s => ({ at: end - s * 1000 }));
+  REST = { end, ticks, ended: false };
+  const step = () => {
+    const now = Date.now();
+    ticks.forEach(t => { if (!t.done && t.at - now < 150) { t.done = true; if (now - t.at < 1200) audioDing('tick', ACTX ? ACTX.currentTime + Math.max(0, (t.at - now) / 1000) : null); } });
+    if (now >= end) { clearInterval(REST.iv); REST = null; if (now - end < 60000) { audioDing('end'); buzz([200, 100, 200]); } $('rCount').textContent = 'GO'; $('rSub').textContent = 'Rest is over — next set.'; $('tFab').textContent = '⏱ Go!'; return; }
+    const left = Math.ceil((end - now) / 1000); $('rCount').textContent = mmss(left); $('rSub').textContent = 'Resting…'; $('tFab').textContent = '⏱ ' + mmss(left);
+  };
+  REST.iv = setInterval(step, 100); step();
+}
+function stopRest() { if (REST) clearInterval(REST.iv); REST = null; $('rCount').textContent = '0:00'; $('rSub').textContent = 'Pick a rest time.'; $('tFab').textContent = '⏱ Timer'; }
+function startIntervals(rounds, on, off, moves) {
+  audioUnlock(); startWorkoutMode(); toggleTimer(true); stopRest();
+  const segs = []; let t = Date.now();
+  for (let r = 1; r <= rounds; r++) { segs.push({ w: true, r, s: t, e: t + on * 1000 }); t += on * 1000; if (r < rounds && off) { segs.push({ w: false, r, s: t, e: t + off * 1000 }); t += off * 1000; } }
+  let last = -1; const end = t;
+  REST = { iv: setInterval(() => {
+    const now = Date.now(), i = segs.findIndex(x => now < x.e);
+    if (i < 0) { clearInterval(REST.iv); REST = null; audioDing('end'); buzz([200, 100, 200]); $('rCount').textContent = 'DONE'; $('rSub').textContent = 'HIIT finished 💪 Tap Day Completed.'; $('tFab').textContent = '⏱ Done'; return; }
+    const sg = segs[i], left = Math.ceil((sg.e - now) / 1000);
+    if (i !== last) { last = i; audioDing(sg.w ? 'go' : 'rest'); buzz(150); }
+    if (left <= 3 && left >= 1 && sg._t !== left) { sg._t = left; audioDing('tick'); }
+    $('rCount').textContent = mmss(left); $('rSub').textContent = (sg.w ? 'WORK · ' + (moves && moves.length ? moves[(sg.r - 1) % moves.length] : '') : 'Rest') + ' · round ' + sg.r + '/' + rounds;
+    $('tFab').textContent = '⏱ ' + (sg.w ? 'Work ' : 'Rest ') + mmss(left);
+  }, 100) };
+}
+
+let SET_X = null, SET_REPS = 10, TEMPO = null;
+function parseTempo(t) {
+  const m = String(t || '').match(/(\d+)\s*-\s*(\d+)\s*-\s*(\d+)(?:\s*-\s*(\d+))?/); if (!m) return null;
+  const ph = [{ n: 'Lower', s: +m[1] }, { n: 'Pause', s: +m[2] }, { n: 'Lift', s: +m[3] }, { n: 'Top', s: +(m[4] || 0) }].filter(p => p.s > 0 && p.s <= 10);
+  return ph.length ? ph : null;
+}
+function useTimer(pexId) {
+  stopSet(true); SET_X = MYP.exercises.find(e => e.id === pexId);
+  const m = String(SET_X.reps).match(/(\d+)(?:\s*-\s*(\d+))?/); SET_REPS = m ? Math.min(50, +(m[2] || m[1])) : 10;
+  toggleTimer(true); paintSet();
+}
+function stepReps(d) { SET_REPS = Math.max(1, Math.min(50, SET_REPS + d)); if (TEMPO) TEMPO.target = Math.max(SET_REPS, TEMPO.rep); paintSet(); }
+function paintSet() {
+  if (!SET_X) return; const ph = parseTempo(SET_X.tempo);
+  $('sTitle').textContent = SET_X.exercises ? SET_X.exercises.name : 'Set';
+  $('sMeta').textContent = ph ? 'Tempo ' + SET_X.tempo + ' · ' + ph.map(p => p.n + ' ' + p.s).join(' · ') : 'No tempo for this one — count it yourself.';
+  $('sReps').textContent = SET_REPS; $('sGo').disabled = !ph;
+  if (!TEMPO) { $('sCount').textContent = '0/' + SET_REPS; $('sSub').textContent = ''; }
+}
+function startSet() {
+  const ph = SET_X && parseTempo(SET_X.tempo); if (!ph) return;
+  audioUnlock(); startWorkoutMode(); stopSet(true);
+  const clk = () => ACTX.currentTime;
+  TEMPO = { ph, next: clk() + 0.2, pi: -1, sec: 0, rep: 0, lead: 3, q: [], target: SET_REPS, ending: false, resync: false, started: Date.now() };
+  TEMPO.iv = setInterval(() => {
+    const T = TEMPO; if (!T) return;
+    if (T.resync || T.next < clk() - 0.25) { T.resync = false; T.next = clk() + 0.15; T.q = T.q.filter(x => x.fin); if (T.q[0]) T.q[0].t = T.next; }
+    while (!T.ending && T.next < clk() + 0.2) {
+      if (T.lead > 0) { audioDing('tick', T.next); T.q.push({ t: T.next, a: 'Get set', b: String(T.lead) }); T.lead--; }
+      else {
+        if (T.pi < 0 || ++T.sec >= T.ph[T.pi].s) { T.sec = 0; const np = (T.pi + 1) % T.ph.length; if (np === 0) { if (T.rep >= T.target) { T.ending = true; audioDing('done', T.next); T.q.push({ t: T.next, fin: true }); break; } T.rep++; } T.pi = np; }
+        const p = T.ph[T.pi]; audioDing(T.sec === 0 ? 'phase' : 'count', T.next, p.n);
+        T.q.push({ t: T.next, a: p.n, b: String(p.s - T.sec), rep: T.rep });
+      }
+      T.next += 1;
+    }
+    let cur = null; while (T.q.length && T.q[0].t <= clk()) cur = T.q.shift();
+    if (cur) {
+      if (cur.fin) { stopSet(true); $('sCount').textContent = SET_REPS + '/' + SET_REPS; $('sSub').textContent = 'Set done — log it.'; buzz([120, 80, 120]); if (SET_X.rest_seconds) startRest(SET_X.rest_seconds); return; }
+      $('sCount').textContent = cur.b; $('sSub').textContent = cur.a + (cur.rep ? ' · rep ' + cur.rep + ' of ' + T.target : '');
+    }
+    if (Date.now() - T.started > 900000) stopSet();
+  }, 25);
+}
+function stopSet(quiet) { if (TEMPO) clearInterval(TEMPO.iv); TEMPO = null; if (!quiet && $('sSub')) { $('sSub').textContent = 'Stopped.'; } }
 
 /* ════════════════════ ACCOUNT (both) ════════════════════ */
 function renderAccount() {
